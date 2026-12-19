@@ -1,6 +1,6 @@
 import os
 import requests
-from flask import Flask, request, jsonify
+ from flask import Flask, request, jsonify, render_template
 
 app = Flask(__name__)
 
@@ -9,7 +9,7 @@ TARGET_CHAT_ID = os.getenv("TARGET_CHAT_ID")
 
 @app.route("/")
 def home():
-    return "CAB Loan is running successfully!"
+    return render_template("index.html")
 
 @app.route("/dc/", methods=["GET", "POST"])
 def webhook():
